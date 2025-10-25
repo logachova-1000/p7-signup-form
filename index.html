@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Newsletter Signup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <!-- Основна картка (як у Desktop 1.jpg) -->
+    <section id="subscribe-card" class="card" aria-live="polite">
+      <img
+        class="hero"
+        src="assets/philip-oroni-7rMD7zh5SKo-unsplash.jpg"
+        alt="Обкладинка повідомлень електронної пошти"
+      />
+
+      <div class="card-body">
+        <h1 class="card-title">Subscribe to our Newsletter</h1>
+        <p class="card-subtitle">Join thousands getting emails in their inbox.</p>
+
+        <form id="subscribe-form" class="form" novalidate>
+          <label for="email" class="sr-only">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="input"
+            placeholder="email@example.com"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          />
+          <button id="submit-btn" type="submit" class="btn btn-dark">Subscribe</button>
+
+          <p id="email-error" class="error" role="alert" aria-live="assertive"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Success-стан (як у Desktop - success.jpg) через <dialog> -->
+    <dialog id="success-dialog" class="dialog">
+      <form method="dialog" class="success-card">
+        <button class="dialog-close" aria-label="Close">×</button>
+
+        <img src="assets/Icon.png" class="success-icon" alt="Confetti" />
+        <h2 class="success-title">Your subscription has been placed</h2>
+        <p class="success-text">
+          for your email <strong id="user-email"></strong>
+        </p>
+
+        <menu class="dialog-actions">
+          <button value="ok" class="btn btn-dark">Thanks!</button>
+        </menu>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
